@@ -296,6 +296,21 @@ return [
             ],
         ],
 
+        // A record physically bound into another one: a print in a bound
+        // copy, a letter in a volume. The record's place in the archive tree
+        // stays where it is; the volume lists what it contains.
+        'isBoundIn' => [
+            'inverse' => 'hasBoundPart',
+            'pairs' => ['object:object'],
+            'labels' => [
+                'de' => ['eingebunden in', 'enthält'],
+                'en' => ['bound in', 'contains'],
+                'fr' => ['relié dans', 'contient'],
+                'it' => ['rilegato in', 'contiene'],
+            ],
+            'rico' => 'rico:isOrWasConstituentOf',
+        ],
+
         'hasSuccessorRecord' => [
             'inverse' => 'isSuccessorRecordOf',
             'pairs' => ['object:object'],
