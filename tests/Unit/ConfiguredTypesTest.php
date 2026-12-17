@@ -43,10 +43,18 @@ class ConfiguredTypesTest extends TestCase
         $this->assertTrue($bound->reversed);
         $this->assertTrue($bound->type->allows('object', 'object'));
         $this->assertFalse($bound->type->allows('object', 'keyword'));
-        $this->assertSame('eingebunden in', $bound->type->label('de', false));
-        $this->assertSame('enthält', $bound->type->label('de', true));
+        // Bound in or laid in loosely: the label says neither (anton#929).
+        foreach ([
+            'de' => ['enthalten in', 'enthält'],
+            'en' => ['contained in', 'contains'],
+            'fr' => ['contenu dans', 'contient'],
+            'it' => ['contenuto in', 'contiene'],
+        ] as $locale => [$part, $whole]) {
+            $this->assertSame($part, $bound->type->label($locale, false));
+            $this->assertSame($whole, $bound->type->label($locale, true));
+        }
         $this->assertSame('rico:isOrWasConstituentOf', $bound->type->mapping('rico'));
-        $this->assertEquals(['isBoundIn' => 'eingebunden in', 'hasBoundPart' => 'enthält'], array_intersect_key(
+        $this->assertEquals(['isBoundIn' => 'enthalten in', 'hasBoundPart' => 'enthält'], array_intersect_key(
             $registry->options('object', 'object', 'de'),
             ['isBoundIn' => true, 'hasBoundPart' => true],
         ));
